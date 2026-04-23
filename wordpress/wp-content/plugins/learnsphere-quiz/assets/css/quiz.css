@@ -1,0 +1,160 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   LearnSphere – Styles quiz & formulaire newsletter
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Quiz ─────────────────────────────────────────────────────────────── */
+.ls-quiz {
+    max-width: 760px;
+    margin: 2rem auto;
+    font-family: inherit;
+}
+
+.ls-quiz__titre {
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+.ls-quiz__question {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.ls-quiz__question-texte {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.ls-quiz__question-img {
+    max-width: 100%;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+}
+
+.ls-quiz__reponses {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.8rem;
+}
+
+.ls-quiz__reponse {
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+    transition: background 0.2s;
+}
+
+.ls-quiz__reponse label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Résultat correct/incorrect après validation */
+.ls-reponse--correcte {
+    background: #d4edda;
+    border: 1px solid #28a745;
+}
+
+.ls-reponse--incorrecte {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+}
+
+/* Feedback par question */
+.ls-quiz__feedback {
+    font-size: 0.875rem;
+    font-weight: 600;
+    min-height: 1.2rem;
+}
+
+.ls-feedback--correct   { color: #28a745; }
+.ls-feedback--incorrect { color: #dc3545; }
+.ls-feedback--manquante { color: #6c757d; }
+
+/* Bouton de soumission */
+.ls-quiz__btn-submit {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: #0073aa;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ls-quiz__btn-submit:hover {
+    background: #005a87;
+}
+
+/* Bloc de résultat global */
+.ls-quiz__resultat {
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: #e8f4fd;
+    border: 1px solid #0073aa;
+    border-radius: 6px;
+    font-size: 1.1rem;
+}
+
+.ls-quiz-error {
+    color: #dc3545;
+    font-style: italic;
+}
+
+/* ─── Formulaire Newsletter ─────────────────────────────────────────────── */
+.ls-newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    max-width: 480px;
+    margin: 1.5rem 0;
+}
+
+.ls-newsletter-form label {
+    width: 100%;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.ls-newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.ls-newsletter-form button {
+    padding: 0.65rem 1.4rem;
+    background: #0073aa;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ls-newsletter-form button:hover {
+    background: #005a87;
+}
+
+/* Messages de retour */
+.ls-newsletter-msg {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.ls-newsletter-msg--succes { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.ls-newsletter-msg--info   { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+.ls-newsletter-msg--erreur { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
