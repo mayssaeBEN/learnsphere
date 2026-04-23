@@ -63,3 +63,6 @@ dist/
 # ── Variables d'environnement ────────────────────────────────
 .env
 .env.local
+
+# ── Suivi interne (fichier perso, pas pour le repo) ──────────
+suivi.md
