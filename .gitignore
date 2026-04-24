@@ -1,25 +1,17 @@
-# ============================================================
-# LearnSphere – .gitignore
-# ============================================================
-
-# ── Système d'exploitation ───────────────────────────────────
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# ── Éditeurs / IDEs ─────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# ── WordPress : fichier de config LOCAL ──────────────────────
-# Chaque dev a son propre wp-config.php (BDD, host, mdp différents)
-# → on versionne wp-config-sample.php à la place
+
 wordpress/wp-config.php
 
-# ── WordPress : core (inutile de versionner les fichiers WP) ─
+
 wordpress/wp-admin/
 wordpress/wp-includes/
 wordpress/wp-*.php
@@ -28,41 +20,41 @@ wordpress/license.txt
 wordpress/readme.html
 wordpress/xmlrpc.php
 
-# ── Uploads (médias uploadés en local, trop lourds pour git) ─
+
 wordpress/wp-content/uploads/
 
-# ── Cache (généré automatiquement par les plugins de cache) ──
+
 wordpress/wp-content/cache/
 wordpress/wp-content/advanced-cache.php
 wordpress/wp-content/wp-cache-config.php
 wordpress/wp-content/object-cache.php
 
-# ── Plugins : on ne versionne PAS les plugins tiers ──────────
-# (ils s'installent via l'admin WP ou un script)
-# EXCEPTION : notre plugin maison learnsphere-quiz est versionné
+
+
+
 wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/learnsphere-quiz/
 !wordpress/wp-content/plugins/index.php
 
-# ── Thèmes : on ne versionne PAS les thèmes tiers ────────────
-# EXCEPTION : le thème personnalisé learnsphere (si créé)
+
 wordpress/wp-content/themes/*
 !wordpress/wp-content/themes/learnsphere/
 !wordpress/wp-content/themes/index.php
 
-# ── Logs ─────────────────────────────────────────────────────
+
 *.log
 wordpress/wp-content/debug.log
 
-# ── Node (si usage de npm/gulp pour le thème) ────────────────
+
 node_modules/
 package-lock.json
 yarn.lock
 dist/
 
-# ── Variables d'environnement ────────────────────────────────
+
 .env
 .env.local
 
-# ── Suivi interne (fichier perso, pas pour le repo) ──────────
+
 suivi.md
+avancement.md

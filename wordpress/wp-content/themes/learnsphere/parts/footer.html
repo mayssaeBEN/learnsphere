@@ -1,0 +1,64 @@
+<!-- wp:group {"tagName":"footer","className":"ls-footer","style":{"spacing":{"padding":{"top":"60px","bottom":"30px"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<footer class="wp-block-group ls-footer" style="padding-top:60px;padding-bottom:30px">
+
+    <!-- Contenu principal du footer -->
+    <!-- wp:group {"className":"ls-footer__inner","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"},"style":{"spacing":{"blockGap":"var:preset|spacing|60"}}} -->
+    <div class="wp-block-group ls-footer__inner">
+
+        <!-- Colonne gauche : brand -->
+        <!-- wp:group {"className":"ls-footer__brand","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
+        <div class="wp-block-group ls-footer__brand">
+
+            <!-- wp:site-logo {"width":150} /-->
+
+            <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"color":{"text":"#cccccc"}}} -->
+            <p class="has-text-color" style="font-size:15px;color:#cccccc">La plateforme e-learning pour apprendre à votre rythme. Cours, quiz et ressources pédagogiques accessibles à tous.</p>
+            <!-- /wp:paragraph -->
+
+            <!-- Icônes réseaux sociaux dans le footer -->
+            <!-- wp:social-links {"iconColor":"background","iconColorValue":"#ffffff","size":"has-small-icon-size","className":"is-style-logos-only","layout":{"type":"flex","justifyContent":"left"}} -->
+            <ul class="wp-block-social-links has-icon-color is-style-logos-only has-small-icon-size">
+                <!-- wp:social-link {"url":"https://www.facebook.com/learnsphere","service":"facebook","label":"Facebook"} /-->
+                <!-- wp:social-link {"url":"https://www.instagram.com/learnsphere","service":"instagram","label":"Instagram"} /-->
+            </ul>
+            <!-- /wp:social-links -->
+
+        </div>
+        <!-- /wp:group -->
+
+        <!-- Colonne droite : newsletter -->
+        <!-- wp:group {"className":"ls-footer__newsletter","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
+        <div class="wp-block-group ls-footer__newsletter">
+
+            <!-- wp:heading {"level":3,"style":{"typography":{"fontSize":"18px","fontWeight":"700"},"color":{"text":"#ffffff"}}} -->
+            <h3 class="wp-block-heading has-text-color" style="font-size:18px;font-weight:700;color:#ffffff">Restez informé</h3>
+            <!-- /wp:heading -->
+
+            <!-- wp:paragraph {"style":{"typography":{"fontSize":"14px"},"color":{"text":"#cccccc"}}} -->
+            <p class="has-text-color" style="font-size:14px;color:#cccccc">Inscrivez-vous pour recevoir nos nouveaux cours et quiz directement dans votre boîte mail.</p>
+            <!-- /wp:paragraph -->
+
+            <!-- Formulaire newsletter via shortcode -->
+            <!-- wp:shortcode -->
+            [newsletter_form]
+            <!-- /wp:shortcode -->
+
+        </div>
+        <!-- /wp:group -->
+
+    </div>
+    <!-- /wp:group -->
+
+    <!-- Barre de copyright -->
+    <!-- wp:group {"className":"ls-footer__bottom","style":{"border":{"top":{"color":"rgba(255,255,255,0.1)","width":"1px"}},"spacing":{"padding":{"top":"24px"},"margin":{"top":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+    <div class="wp-block-group ls-footer__bottom" style="border-top-color:rgba(255,255,255,0.1);border-top-width:1px;margin-top:40px;padding-top:24px">
+
+        <!-- wp:paragraph {"style":{"typography":{"fontSize":"14px"},"color":{"text":"#999999"}}} -->
+        <p class="has-text-color" style="font-size:14px;color:#999999">© 2026 LearnSphere — Tous droits réservés. Projet Epitech.</p>
+        <!-- /wp:paragraph -->
+
+    </div>
+    <!-- /wp:group -->
+
+</footer>
+<!-- /wp:group -->
