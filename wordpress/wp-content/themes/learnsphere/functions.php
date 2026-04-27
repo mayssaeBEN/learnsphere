@@ -32,3 +32,81 @@ function learnsphere_allow_course_comments( $open, $post_id ) {
 
 // Autorise les commentaires sans compte sur les cours
 add_filter( 'option_require_name_email', '__return_false' );
+
+// ── Enqueue Leaflet.js + CSS uniquement sur la page Contact ──────────────
+add_action( 'wp_enqueue_scripts', 'learnsphere_enqueue_contact_assets' );
+function learnsphere_enqueue_contact_assets() {
+    if ( ! is_page( 'contact' ) ) {
+        return;
+    }
+
+    // Leaflet CSS
+    wp_enqueue_style(
+        'leaflet',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+        [],
+        '1.9.4'
+    );
+
+    // Leaflet JS
+    wp_enqueue_script(
+        'leaflet',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+        [],
+        '1.9.4',
+        true
+    );
+
+    // Script d'initialisation de la carte
+    wp_enqueue_script(
+        'learnsphere-contact-map',
+        get_stylesheet_directory_uri() . '/assets/js/contact-map.js',
+        [ 'leaflet' ],
+        wp_get_theme()->get( 'Version' ),
+        true
+    );
+}
+
+// ── Traitement du formulaire de contact ──────────────────────────────────
+add_action( 'init', 'learnsphere_handle_contact_form' );
+function learnsphere_handle_contact_form() {
+    if ( ! isset( $_POST['learnsphere_contact_nonce'] ) ) {
+        return;
+    }
+
+    if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['learnsphere_contact_nonce'] ) ), 'learnsphere_contact_action' ) ) {
+        wp_die( 'Requête invalide.' );
+    }
+
+    $nom     = isset( $_POST['contact_nom'] )     ? sanitize_text_field( wp_unslash( $_POST['contact_nom'] ) )     : '';
+    $email   = isset( $_POST['contact_email'] )   ? sanitize_email( wp_unslash( $_POST['contact_email'] ) )         : '';
+    $message = isset( $_POST['contact_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['contact_message'] ) ) : '';
+
+    // Validation basique
+    if ( ! $nom || ! is_email( $email ) || ! $message ) {
+        wp_safe_redirect( add_query_arg( 'contact', 'erreur', wp_get_referer() ) );
+        exit;
+    }
+
+    $destinataire = get_option( 'admin_email' );
+    $sujet        = sprintf( '[LearnSphere] Nouveau message de %s', $nom );
+    $corps        = sprintf(
+        "Vous avez reçu un nouveau message via le formulaire de contact LearnSphere.\n\n" .
+        "Nom : %s\n" .
+        "Email : %s\n\n" .
+        "Message :\n%s",
+        $nom,
+        $email,
+        $message
+    );
+    $headers = [
+        'Content-Type: text/plain; charset=UTF-8',
+        sprintf( 'Reply-To: %s <%s>', $nom, $email ),
+    ];
+
+    $envoye = wp_mail( $destinataire, $sujet, $corps, $headers );
+
+    $statut = $envoye ? 'succes' : 'erreur-envoi';
+    wp_safe_redirect( add_query_arg( 'contact', $statut, wp_get_referer() ) );
+    exit;
+}

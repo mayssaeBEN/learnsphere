@@ -590,3 +590,142 @@ a:hover {
         height: 240px;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE CONTACT
+══════════════════════════════════════════════════════════════ */
+
+.ls-contact__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px 70px;
+}
+
+.ls-contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.ls-contact__section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ls-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ls-primary);
+}
+
+/* ── Messages de retour ─────────────────────────────────────── */
+.ls-contact-msg {
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--ls-radius);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.ls-contact-msg--succes { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.ls-contact-msg--erreur { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* ── Formulaire ─────────────────────────────────────────────── */
+.ls-contact-form__field {
+    margin-bottom: 1.2rem;
+}
+
+.ls-contact-form__field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ls-dark);
+    margin-bottom: 0.4rem;
+}
+
+.ls-contact-form__field label span {
+    color: #dc3545;
+}
+
+.ls-contact-form__field input,
+.ls-contact-form__field textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: var(--ls-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.ls-contact-form__field input:focus,
+.ls-contact-form__field textarea:focus {
+    outline: none;
+    border-color: var(--ls-primary);
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.12);
+}
+
+.ls-contact-form__field textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.ls-contact-form__submit {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--ls-primary);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.ls-contact-form__submit:hover {
+    background: var(--ls-primary-dk);
+    transform: translateY(-1px);
+}
+
+/* ── Carte Leaflet ──────────────────────────────────────────── */
+.ls-contact__map {
+    width: 100%;
+    height: 320px;
+    border-radius: var(--ls-radius);
+    border: 1px solid #ddd;
+    margin-bottom: 1.5rem;
+    z-index: 0;
+}
+
+/* ── Infos pratiques ────────────────────────────────────────── */
+.ls-contact__infos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.ls-contact__infos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--ls-text);
+}
+
+.ls-contact__info-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ── Responsive contact ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .ls-contact__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
