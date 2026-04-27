@@ -1,184 +1,187 @@
 <?php
-// Sécurité : empêcher l'accès direct
+/**
+ * Enregistrement des champs custom via Meta Box (gratuit).
+ * Remplace ACF Pro — les noms de champs (id) restent identiques
+ * pour rester compatibles avec les templates et shortcodes.
+ *
+ * Nécessite le plugin "Meta Box" (MetaBox.io) activé.
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// On attend qu'ACF soit prêt avant d'enregistrer les groupes de champs
-add_action( 'acf/init', 'learnsphere_register_acf_fields' );
+add_filter( 'rwmb_meta_boxes', 'learnsphere_register_meta_boxes' );
 
-function learnsphere_register_acf_fields() {
-    if ( ! function_exists( 'acf_add_local_field_group' ) ) {
-        return; // ACF non installé/activé
+function learnsphere_register_meta_boxes( $meta_boxes ) {
+    if ( ! function_exists( 'rwmb_meta' ) ) {
+        return $meta_boxes; // Meta Box non installé/activé
     }
 
-    learnsphere_acf_course_fields();
-    learnsphere_acf_quiz_fields();
+    $meta_boxes[] = learnsphere_metabox_course();
+    $meta_boxes[] = learnsphere_metabox_quiz();
+
+    return $meta_boxes;
 }
 
-// ─── Champs ACF – Cours ───────────────────────────────────────────────────
-function learnsphere_acf_course_fields() {
-    acf_add_local_field_group( [
-        'key'      => 'group_learnsphere_course',
-        'title'    => 'Détails du cours',
-        'fields'   => [
+// ─── Meta Box – Cours ─────────────────────────────────────────────────────
+function learnsphere_metabox_course() {
+    return [
+        'id'          => 'learnsphere_course_details',
+        'title'       => 'Détails du cours',
+        'post_types'  => [ 'course' ],
+        'context'     => 'normal',
+        'priority'    => 'high',
+        'fields'      => [
+
             // Image de couverture
             [
-                'key'           => 'field_course_image',
-                'label'         => 'Image du cours',
-                'name'          => 'course_image',
-                'type'          => 'image',
-                'return_format' => 'array',
-                'preview_size'  => 'medium',
+                'id'               => 'course_image',
+                'name'             => 'Image du cours',
+                'type'             => 'image_advanced',
+                'max_file_uploads' => 1,
+                'max_status'       => false,
             ],
+
             // Niveau de difficulté
             [
-                'key'     => 'field_course_difficulte',
-                'label'   => 'Difficulté',
-                'name'    => 'course_difficulte',
+                'id'      => 'course_difficulte',
+                'name'    => 'Difficulté',
                 'type'    => 'select',
-                'choices' => [
-                    'facile'   => 'Facile',
-                    'moyen'    => 'Moyen',
-                    'difficile' => 'Difficile',
-                ],
-                'default_value' => 'facile',
-                'allow_null'    => 0,
-            ],
-            // Catégorie du cours
-            [
-                'key'     => 'field_course_categorie',
-                'label'   => 'Catégorie',
-                'name'    => 'course_categorie',
-                'type'    => 'select',
-                'choices' => [
-                    'informatique' => 'Informatique',
-                    'langue'       => 'Langue',
-                    'marketing'    => 'Marketing',
-                    'design'       => 'Design',
-                    'entreprise'   => 'Entreprise',
-                ],
-                'default_value' => 'informatique',
-                'allow_null'    => 0,
-            ],
-        ],
-        'location' => [
-            [ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'course' ] ],
-        ],
-        'menu_order' => 0,
-        'position'   => 'normal',
-        'style'      => 'default',
-    ] );
-}
-
-// ─── Champs ACF – Quiz ────────────────────────────────────────────────────
-function learnsphere_acf_quiz_fields() {
-    acf_add_local_field_group( [
-        'key'    => 'group_learnsphere_quiz',
-        'title'  => 'Détails du quiz',
-        'fields' => [
-            // Image de couverture
-            [
-                'key'           => 'field_quiz_image',
-                'label'         => 'Image du quiz',
-                'name'          => 'quiz_image',
-                'type'          => 'image',
-                'return_format' => 'array',
-                'preview_size'  => 'medium',
-            ],
-            // Difficulté
-            [
-                'key'     => 'field_quiz_difficulte',
-                'label'   => 'Difficulté',
-                'name'    => 'quiz_difficulte',
-                'type'    => 'select',
-                'choices' => [
+                'options' => [
                     'facile'    => 'Facile',
                     'moyen'     => 'Moyen',
                     'difficile' => 'Difficile',
                 ],
-                'default_value' => 'facile',
-                'allow_null'    => 0,
+                'std'        => 'facile',
+                'required'   => true,
             ],
+
             // Catégorie
             [
-                'key'     => 'field_quiz_categorie',
-                'label'   => 'Catégorie',
-                'name'    => 'quiz_categorie',
+                'id'      => 'course_categorie',
+                'name'    => 'Catégorie',
                 'type'    => 'select',
-                'choices' => [
+                'options' => [
                     'informatique' => 'Informatique',
                     'langue'       => 'Langue',
                     'marketing'    => 'Marketing',
                     'design'       => 'Design',
                     'entreprise'   => 'Entreprise',
                 ],
-                'default_value' => 'informatique',
-                'allow_null'    => 0,
+                'std'      => 'informatique',
+                'required' => true,
             ],
-            // Repeater : Questions
+
+        ],
+    ];
+}
+
+// ─── Meta Box – Quiz ──────────────────────────────────────────────────────
+function learnsphere_metabox_quiz() {
+    return [
+        'id'         => 'learnsphere_quiz_details',
+        'title'      => 'Détails du quiz',
+        'post_types' => [ 'quiz' ],
+        'context'    => 'normal',
+        'priority'   => 'high',
+        'fields'     => [
+
+            // Image de couverture
             [
-                'key'        => 'field_quiz_questions',
-                'label'      => 'Questions',
-                'name'       => 'quiz_questions',
-                'type'       => 'repeater',
-                'min'        => 1,
-                'layout'     => 'block',
-                'button_label' => 'Ajouter une question',
-                'sub_fields' => [
+                'id'               => 'quiz_image',
+                'name'             => 'Image du quiz',
+                'type'             => 'image_advanced',
+                'max_file_uploads' => 1,
+                'max_status'       => false,
+            ],
+
+            // Difficulté
+            [
+                'id'      => 'quiz_difficulte',
+                'name'    => 'Difficulté',
+                'type'    => 'select',
+                'options' => [
+                    'facile'    => 'Facile',
+                    'moyen'     => 'Moyen',
+                    'difficile' => 'Difficile',
+                ],
+                'std'      => 'facile',
+                'required' => true,
+            ],
+
+            // Catégorie
+            [
+                'id'      => 'quiz_categorie',
+                'name'    => 'Catégorie',
+                'type'    => 'select',
+                'options' => [
+                    'informatique' => 'Informatique',
+                    'langue'       => 'Langue',
+                    'marketing'    => 'Marketing',
+                    'design'       => 'Design',
+                    'entreprise'   => 'Entreprise',
+                ],
+                'std'      => 'informatique',
+                'required' => true,
+            ],
+
+            // Repeater de questions (group clonable = repeater gratuit Meta Box)
+            [
+                'id'         => 'quiz_questions',
+                'name'       => 'Questions',
+                'type'       => 'group',
+                'clone'      => true,
+                'min_clone'  => 1,
+                'sort_clone' => true,
+                'add_button' => 'Ajouter une question',
+                'fields'     => [
+
                     // Texte de la question
                     [
-                        'key'   => 'field_question_texte',
-                        'label' => 'Texte de la question',
-                        'name'  => 'question_texte',
-                        'type'  => 'textarea',
-                        'rows'  => 3,
+                        'id'   => 'question_texte',
+                        'name' => 'Texte de la question',
+                        'type' => 'textarea',
+                        'rows' => 3,
                     ],
-                    // Image optionnelle pour la question
+
+                    // Image optionnelle de la question
                     [
-                        'key'           => 'field_question_image',
-                        'label'         => 'Image (optionnelle)',
-                        'name'          => 'question_image',
-                        'type'          => 'image',
-                        'return_format' => 'array',
-                        'preview_size'  => 'thumbnail',
-                        'required'      => 0,
+                        'id'               => 'question_image',
+                        'name'             => 'Image (optionnelle)',
+                        'type'             => 'image_advanced',
+                        'max_file_uploads' => 1,
+                        'max_status'       => false,
                     ],
-                    // Repeater : Réponses possibles
+
+                    // Réponses possibles (group clonable imbriqué)
                     [
-                        'key'          => 'field_question_reponses',
-                        'label'        => 'Réponses possibles',
-                        'name'         => 'question_reponses',
-                        'type'         => 'repeater',
-                        'min'          => 2,
-                        'layout'       => 'table',
-                        'button_label' => 'Ajouter une réponse',
-                        'sub_fields'   => [
+                        'id'         => 'question_reponses',
+                        'name'       => 'Réponses possibles',
+                        'type'       => 'group',
+                        'clone'      => true,
+                        'min_clone'  => 2,
+                        'add_button' => 'Ajouter une réponse',
+                        'fields'     => [
                             [
-                                'key'   => 'field_reponse_texte',
-                                'label' => 'Texte de la réponse',
-                                'name'  => 'reponse_texte',
-                                'type'  => 'text',
+                                'id'   => 'reponse_texte',
+                                'name' => 'Texte de la réponse',
+                                'type' => 'text',
                             ],
                         ],
                     ],
-                    // Index (1-based) de la bonne réponse
+
+                    // Numéro de la bonne réponse (1-based)
                     [
-                        'key'         => 'field_question_bonne_reponse',
-                        'label'       => 'Numéro de la bonne réponse (1, 2, 3…)',
-                        'name'        => 'bonne_reponse',
-                        'type'        => 'number',
-                        'min'         => 1,
-                        'instructions' => 'Indiquez le numéro (position) de la bonne réponse dans la liste ci-dessus.',
+                        'id'   => 'bonne_reponse',
+                        'name' => 'Numéro de la bonne réponse (1, 2, 3…)',
+                        'type' => 'number',
+                        'min'  => 1,
+                        'desc' => 'Indiquez le numéro (position) de la bonne réponse dans la liste ci-dessus.',
                     ],
+
                 ],
             ],
+
         ],
-        'location' => [
-            [ [ 'param' => 'post_type', 'operator' => '==', 'value' => 'quiz' ] ],
-        ],
-        'menu_order' => 0,
-        'position'   => 'normal',
-        'style'      => 'default',
-    ] );
+    ];
 }
