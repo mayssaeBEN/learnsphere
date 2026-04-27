@@ -73,9 +73,20 @@ Se connecter sur **http://localhost:8000/wp-admin**
 | **WP Super Cache** | Rechercher dans Extensions | Cache HTML |
 | **Smush** | Rechercher dans Extensions | Optimisation images |
 | **WPS Hide Login** | Rechercher dans Extensions | Sécurité : changer URL connexion |
-| **Wordfence** | Rechercher dans Extensions | Pare-feu + scan sécurité |
 
 > **Important :** activer Meta Box **avant** LearnSphere Quiz.
+
+### Note sur la sécurité (Wordfence)
+
+**Wordfence n'est pas compatible avec un environnement local** (`php -S localhost`). Il tente de contacter en permanence des serveurs externes (vérification d'IP, threat intelligence, scan de fichiers) ce qui provoque des timeouts fatals sur le serveur built-in PHP.
+
+**En local**, la sécurité est assurée par :
+- **WPS Hide Login** — masque l'URL `/wp-admin`
+- Le plugin **LearnSphere Quiz** — nonces sur tous les formulaires, sanitization des données, XML-RPC désactivé, header `X-Pingback` supprimé
+
+**En production** (déploiement sur un vrai serveur), installer en plus :
+- **Wordfence** — pare-feu applicatif + scan malware
+- **iThemes Security** — alternative si Wordfence pose problème
 
 ### Activer le thème
 
