@@ -4,6 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// Inclusion des modules SEO et performance
+require_once get_stylesheet_directory() . '/includes/seo.php';
+require_once get_stylesheet_directory() . '/includes/performance.php';
+
 // Charge le CSS du thème parent (obligatoire pour un thème enfant FSE)
 add_action( 'wp_enqueue_scripts', 'learnsphere_theme_enqueue' );
 function learnsphere_theme_enqueue() {
