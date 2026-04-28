@@ -24,12 +24,11 @@ define( 'LEARNSPHERE_TABLE_NEWSLETTER', 'learnsphere_newsletter' );
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/cpt.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/acf.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/newsletter.php';
-require_once LEARNSPHERE_PLUGIN_DIR . 'includes/admin-newsletter.php';
+require_once LEARNSPHERE_PLUGIN_DIR . 'admin/newsletter-page.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/contact.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/shortcodes.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/enqueue.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/dashboard.php';
-require_once LEARNSPHERE_PLUGIN_DIR . 'admin/newsletter-page.php';
 
 // ─── Activation : création de la table newsletter ─────────────────────────
 register_activation_hook( __FILE__, 'learnsphere_activate' );
