@@ -1,24 +1,68 @@
 <?php
-// Sécurité : empêcher l'accès direct
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Enregistrement des shortcodes
-add_shortcode( 'quiz',             'learnsphere_shortcode_quiz' );
-add_shortcode( 'newsletter_form',  'learnsphere_shortcode_newsletter' );
+add_shortcode( 'quiz',            'learnsphere_shortcode_quiz' );
+add_shortcode( 'newsletter_form', 'learnsphere_shortcode_newsletter' );
+
+// ─── Helper : normalise les questions depuis Meta Box ─────────────────────
+function learnsphere_get_quiz_questions( $quiz_id ) {
+    if ( ! function_exists( 'rwmb_meta' ) ) {
+        return [];
+    }
+
+    $raw = rwmb_meta( 'quiz_questions', [ 'object_type' => 'post' ], $quiz_id );
+    if ( empty( $raw ) || ! is_array( $raw ) ) {
+        return [];
+    }
+
+    $questions = [];
+    foreach ( $raw as $row ) {
+        // Image de la question
+        $question_image = null;
+        if ( ! empty( $row['question_image'] ) ) {
+            $img_ids = is_array( $row['question_image'] ) ? $row['question_image'] : [ $row['question_image'] ];
+            $img_id  = reset( $img_ids );
+            if ( $img_id ) {
+                $src            = wp_get_attachment_image_src( $img_id, 'medium' );
+                $question_image = $src ? [
+                    'url' => $src[0],
+                    'alt' => get_post_meta( $img_id, '_wp_attachment_image_alt', true ),
+                ] : null;
+            }
+        }
+
+        // Réponses avec flag est_correcte
+        $reponses = [];
+        if ( ! empty( $row['question_reponses'] ) && is_array( $row['question_reponses'] ) ) {
+            foreach ( $row['question_reponses'] as $rep ) {
+                $reponses[] = [
+                    'reponse_texte' => $rep['reponse_texte'] ?? '',
+                    'est_correcte'  => ! empty( $rep['est_correcte'] ) ? 1 : 0,
+                ];
+            }
+        }
+
+        $questions[] = [
+            'question_texte'    => $row['question_texte']  ?? '',
+            'question_image'    => $question_image,
+            'question_reponses' => $reponses,
+        ];
+    }
+    return $questions;
+}
 
 // ─── Shortcode [quiz id="X"] ──────────────────────────────────────────────
 function learnsphere_shortcode_quiz( $atts ) {
-    $atts = shortcode_atts( [ 'id' => 0 ], $atts, 'quiz' );
+    $atts    = shortcode_atts( [ 'id' => 0 ], $atts, 'quiz' );
     $quiz_id = intval( $atts['id'] );
 
     if ( ! $quiz_id || get_post_type( $quiz_id ) !== 'quiz' ) {
         return '<p class="ls-quiz-error">Quiz introuvable.</p>';
     }
 
-    // Récupération des questions via ACF
-    $questions = get_field( 'quiz_questions', $quiz_id );
+    $questions = learnsphere_get_quiz_questions( $quiz_id );
 
     if ( empty( $questions ) ) {
         return '<p class="ls-quiz-error">Ce quiz ne contient aucune question.</p>';
@@ -30,12 +74,14 @@ function learnsphere_shortcode_quiz( $atts ) {
         <h2 class="ls-quiz__titre"><?php echo esc_html( get_the_title( $quiz_id ) ); ?></h2>
 
         <form class="ls-quiz__form" id="ls-quiz-form-<?php echo $quiz_id; ?>" novalidate>
+            <?php wp_nonce_field( 'learnsphere_quiz_' . $quiz_id, 'ls_quiz_nonce' ); ?>
+
             <?php foreach ( $questions as $index => $question ) :
                 $q_num    = $index + 1;
-                $reponses = $question['question_reponses'] ?? [];
-                $bonne    = intval( $question['bonne_reponse'] ); // index 1-based
+                $reponses = $question['question_reponses'];
             ?>
-            <div class="ls-quiz__question" data-question="<?php echo $q_num; ?>" data-bonne="<?php echo $bonne; ?>">
+            <div class="ls-quiz__question" data-question="<?php echo $q_num; ?>">
+
                 <p class="ls-quiz__question-texte">
                     <strong>Question <?php echo $q_num; ?> :</strong>
                     <?php echo esc_html( $question['question_texte'] ); ?>
@@ -44,18 +90,18 @@ function learnsphere_shortcode_quiz( $atts ) {
                 <?php if ( ! empty( $question['question_image'] ) ) : ?>
                     <img class="ls-quiz__question-img"
                          src="<?php echo esc_url( $question['question_image']['url'] ); ?>"
-                         alt="<?php echo esc_attr( $question['question_image']['alt'] ); ?>">
+                         alt="<?php echo esc_attr( $question['question_image']['alt'] ); ?>"
+                         loading="lazy">
                 <?php endif; ?>
 
                 <ul class="ls-quiz__reponses">
-                    <?php foreach ( $reponses as $r_index => $reponse ) :
-                        $r_num = $r_index + 1;
-                    ?>
+                    <?php foreach ( $reponses as $r_index => $reponse ) : ?>
                     <li class="ls-quiz__reponse">
                         <label>
                             <input type="radio"
                                    name="question_<?php echo $quiz_id; ?>_<?php echo $q_num; ?>"
-                                   value="<?php echo $r_num; ?>">
+                                   value="<?php echo $r_index; ?>"
+                                   data-correcte="<?php echo $reponse['est_correcte']; ?>">
                             <?php echo esc_html( $reponse['reponse_texte'] ); ?>
                         </label>
                     </li>
@@ -79,7 +125,6 @@ function learnsphere_shortcode_quiz( $atts ) {
 
 // ─── Shortcode [newsletter_form] ──────────────────────────────────────────
 function learnsphere_shortcode_newsletter() {
-    // Messages de retour après soumission
     $status = isset( $_GET['newsletter'] ) ? sanitize_text_field( $_GET['newsletter'] ) : '';
 
     ob_start();
@@ -100,6 +145,11 @@ function learnsphere_shortcode_newsletter() {
 
     <form class="ls-newsletter-form" method="post" action="">
         <?php wp_nonce_field( 'learnsphere_newsletter_action', 'learnsphere_newsletter_nonce' ); ?>
+
+        <!-- Honeypot anti-spam -->
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true">
+            <input type="text" name="ls_hp_email" value="" tabindex="-1" autocomplete="off">
+        </div>
 
         <label for="ls-newsletter-email">Votre adresse email</label>
         <input
