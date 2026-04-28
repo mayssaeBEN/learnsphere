@@ -36,7 +36,7 @@ function learnsphere_register_cpt_course() {
         'labels'      => $labels,
         'public'      => true,
         'has_archive' => true,
-        'menu_icon'   => 'dashicons-welcome-learn-more',
+        'menu_icon'   => 'dashicons-book',
         'supports'    => [ 'title', 'editor', 'thumbnail' ],
         'rewrite'     => [ 'slug' => 'cours' ],
         'show_in_rest' => true, // compatibilité Gutenberg
@@ -66,7 +66,7 @@ function learnsphere_register_cpt_quiz() {
         'labels'      => $labels,
         'public'      => true,
         'has_archive' => true,
-        'menu_icon'   => 'dashicons-format-quiz',
+        'menu_icon'   => 'dashicons-forms',
         'supports'    => [ 'title', 'editor', 'thumbnail' ],
         'rewrite'     => [ 'slug' => 'quiz' ],
         'show_in_rest' => true,
