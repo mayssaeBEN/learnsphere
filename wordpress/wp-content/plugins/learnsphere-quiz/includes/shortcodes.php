@@ -6,51 +6,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_shortcode( 'quiz',            'learnsphere_shortcode_quiz' );
 add_shortcode( 'newsletter_form', 'learnsphere_shortcode_newsletter' );
 
-// ─── Helper : normalise les questions depuis Meta Box ─────────────────────
+// ─── Helper : lit les questions depuis la metabox native (_ls_quiz_questions) ──
 function learnsphere_get_quiz_questions( $quiz_id ) {
-    if ( ! function_exists( 'rwmb_meta' ) ) {
+    $raw = get_post_meta( $quiz_id, '_ls_quiz_questions', true );
+    if ( empty( $raw ) ) {
         return [];
     }
-
-    $raw = rwmb_meta( 'quiz_questions', [ 'object_type' => 'post' ], $quiz_id );
-    if ( empty( $raw ) || ! is_array( $raw ) ) {
+    $decoded = json_decode( $raw, true );
+    if ( ! is_array( $decoded ) ) {
         return [];
     }
-
-    $questions = [];
-    foreach ( $raw as $row ) {
-        // Image de la question
-        $question_image = null;
-        if ( ! empty( $row['question_image'] ) ) {
-            $img_ids = is_array( $row['question_image'] ) ? $row['question_image'] : [ $row['question_image'] ];
-            $img_id  = reset( $img_ids );
-            if ( $img_id ) {
-                $src            = wp_get_attachment_image_src( $img_id, 'medium' );
-                $question_image = $src ? [
-                    'url' => $src[0],
-                    'alt' => get_post_meta( $img_id, '_wp_attachment_image_alt', true ),
-                ] : null;
-            }
-        }
-
-        // Réponses avec flag est_correcte
-        $reponses = [];
-        if ( ! empty( $row['question_reponses'] ) && is_array( $row['question_reponses'] ) ) {
-            foreach ( $row['question_reponses'] as $rep ) {
-                $reponses[] = [
-                    'reponse_texte' => $rep['reponse_texte'] ?? '',
-                    'est_correcte'  => ! empty( $rep['est_correcte'] ) ? 1 : 0,
-                ];
-            }
-        }
-
-        $questions[] = [
-            'question_texte'    => $row['question_texte']  ?? '',
-            'question_image'    => $question_image,
-            'question_reponses' => $reponses,
-        ];
-    }
-    return $questions;
+    return $decoded;
 }
 
 // ─── Shortcode [quiz id="X"] ──────────────────────────────────────────────
@@ -78,21 +44,14 @@ function learnsphere_shortcode_quiz( $atts ) {
 
             <?php foreach ( $questions as $index => $question ) :
                 $q_num    = $index + 1;
-                $reponses = $question['question_reponses'];
+                $reponses = $question['reponses'] ?? [];
             ?>
             <div class="ls-quiz__question" data-question="<?php echo $q_num; ?>">
 
                 <p class="ls-quiz__question-texte">
                     <strong>Question <?php echo $q_num; ?> :</strong>
-                    <?php echo esc_html( $question['question_texte'] ); ?>
+                    <?php echo esc_html( $question['texte'] ?? '' ); ?>
                 </p>
-
-                <?php if ( ! empty( $question['question_image'] ) ) : ?>
-                    <img class="ls-quiz__question-img"
-                         src="<?php echo esc_url( $question['question_image']['url'] ); ?>"
-                         alt="<?php echo esc_attr( $question['question_image']['alt'] ); ?>"
-                         loading="lazy">
-                <?php endif; ?>
 
                 <ul class="ls-quiz__reponses">
                     <?php foreach ( $reponses as $r_index => $reponse ) : ?>
@@ -101,8 +60,8 @@ function learnsphere_shortcode_quiz( $atts ) {
                             <input type="radio"
                                    name="question_<?php echo $quiz_id; ?>_<?php echo $q_num; ?>"
                                    value="<?php echo $r_index; ?>"
-                                   data-correcte="<?php echo $reponse['est_correcte']; ?>">
-                            <?php echo esc_html( $reponse['reponse_texte'] ); ?>
+                                   data-correcte="<?php echo empty( $reponse['correcte'] ) ? '0' : '1'; ?>">
+                            <?php echo esc_html( $reponse['texte'] ?? '' ); ?>
                         </label>
                     </li>
                     <?php endforeach; ?>
