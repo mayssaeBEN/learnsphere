@@ -82,6 +82,12 @@ function learnsphere_handle_contact_form() {
         wp_die( 'Requête invalide.' );
     }
 
+    // Honeypot : si le champ caché est rempli → c'est un bot, on ignore silencieusement
+    if ( ! empty( $_POST['ls_website'] ) ) {
+        wp_safe_redirect( add_query_arg( 'contact', 'succes', wp_get_referer() ) );
+        exit;
+    }
+
     $nom     = isset( $_POST['contact_nom'] )     ? sanitize_text_field( wp_unslash( $_POST['contact_nom'] ) )     : '';
     $email   = isset( $_POST['contact_email'] )   ? sanitize_email( wp_unslash( $_POST['contact_email'] ) )         : '';
     $message = isset( $_POST['contact_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['contact_message'] ) ) : '';

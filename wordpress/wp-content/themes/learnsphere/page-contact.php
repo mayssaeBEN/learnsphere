@@ -45,6 +45,12 @@ $statut = isset( $_GET['contact'] ) ? sanitize_text_field( $_GET['contact'] ) : 
                 <form class="ls-contact-form" method="post" action="" novalidate>
                     <?php wp_nonce_field( 'learnsphere_contact_action', 'learnsphere_contact_nonce' ); ?>
 
+                    <!-- Honeypot anti-spam : champ invisible pour les humains, rempli par les bots -->
+                    <div class="ls-hp" aria-hidden="true">
+                        <label for="ls-website">Ne pas remplir</label>
+                        <input type="text" id="ls-website" name="ls_website" value="" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="ls-contact-form__field">
                         <label for="contact-nom">Nom <span aria-hidden="true">*</span></label>
                         <input
