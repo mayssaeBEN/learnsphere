@@ -8,6 +8,61 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_stylesheet_directory() . '/includes/seo.php';
 require_once get_stylesheet_directory() . '/includes/performance.php';
 
+// ── pre_get_posts : filtres archive cours + quiz ──────────────────────────
+add_action( 'pre_get_posts', 'learnsphere_filter_archives' );
+
+function learnsphere_filter_archives( $query ) {
+    // Uniquement sur le front-end, sur la requête principale, sur les archives CPT
+    if ( is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+
+    $post_type = $query->get( 'post_type' );
+    if ( ! in_array( $post_type, [ 'course', 'quiz' ], true ) &&
+         ! $query->is_post_type_archive( [ 'course', 'quiz' ] ) ) {
+        return;
+    }
+
+    // Détecter le type courant
+    $type = $query->is_post_type_archive( 'quiz' ) ? 'quiz' : 'course';
+
+    // Tri
+    $tri = isset( $_GET['tri'] ) && $_GET['tri'] === 'asc' ? 'ASC' : 'DESC';
+    $query->set( 'orderby', 'date' );
+    $query->set( 'order', $tri );
+    $query->set( 'posts_per_page', 9 );
+
+    // Recherche
+    if ( ! empty( $_GET['recherche'] ) ) {
+        $query->set( 's', sanitize_text_field( wp_unslash( $_GET['recherche'] ) ) );
+    }
+
+    // Filtres meta (difficulté + catégorie)
+    $meta_query = [];
+
+    $diff = isset( $_GET['difficulte'] ) ? sanitize_text_field( wp_unslash( $_GET['difficulte'] ) ) : '';
+    if ( $diff ) {
+        $meta_query[] = [
+            'key'     => $type . '_difficulte',
+            'value'   => $diff,
+            'compare' => '=',
+        ];
+    }
+
+    $cat = isset( $_GET['categorie'] ) ? sanitize_text_field( wp_unslash( $_GET['categorie'] ) ) : '';
+    if ( $cat ) {
+        $meta_query[] = [
+            'key'     => $type . '_categorie',
+            'value'   => $cat,
+            'compare' => '=',
+        ];
+    }
+
+    if ( ! empty( $meta_query ) ) {
+        $query->set( 'meta_query', $meta_query );
+    }
+}
+
 // Charge le CSS du thème parent (obligatoire pour un thème enfant FSE)
 add_action( 'wp_enqueue_scripts', 'learnsphere_theme_enqueue' );
 function learnsphere_theme_enqueue() {
