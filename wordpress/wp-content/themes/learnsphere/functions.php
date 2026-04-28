@@ -126,52 +126,5 @@ function learnsphere_enqueue_contact_assets() {
     );
 }
 
-// ── Traitement du formulaire de contact ──────────────────────────────────
-add_action( 'init', 'learnsphere_handle_contact_form' );
-function learnsphere_handle_contact_form() {
-    if ( ! isset( $_POST['learnsphere_contact_nonce'] ) ) {
-        return;
-    }
-
-    if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['learnsphere_contact_nonce'] ) ), 'learnsphere_contact_action' ) ) {
-        wp_die( 'Requête invalide.' );
-    }
-
-    // Honeypot : si le champ caché est rempli → c'est un bot, on ignore silencieusement
-    if ( ! empty( $_POST['ls_website'] ) ) {
-        wp_safe_redirect( add_query_arg( 'contact', 'succes', wp_get_referer() ) );
-        exit;
-    }
-
-    $nom     = isset( $_POST['contact_nom'] )     ? sanitize_text_field( wp_unslash( $_POST['contact_nom'] ) )     : '';
-    $email   = isset( $_POST['contact_email'] )   ? sanitize_email( wp_unslash( $_POST['contact_email'] ) )         : '';
-    $message = isset( $_POST['contact_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['contact_message'] ) ) : '';
-
-    // Validation basique
-    if ( ! $nom || ! is_email( $email ) || ! $message ) {
-        wp_safe_redirect( add_query_arg( 'contact', 'erreur', wp_get_referer() ) );
-        exit;
-    }
-
-    $destinataire = get_option( 'admin_email' );
-    $sujet        = sprintf( '[LearnSphere] Nouveau message de %s', $nom );
-    $corps        = sprintf(
-        "Vous avez reçu un nouveau message via le formulaire de contact LearnSphere.\n\n" .
-        "Nom : %s\n" .
-        "Email : %s\n\n" .
-        "Message :\n%s",
-        $nom,
-        $email,
-        $message
-    );
-    $headers = [
-        'Content-Type: text/plain; charset=UTF-8',
-        sprintf( 'Reply-To: %s <%s>', $nom, $email ),
-    ];
-
-    $envoye = wp_mail( $destinataire, $sujet, $corps, $headers );
-
-    $statut = $envoye ? 'succes' : 'erreur-envoi';
-    wp_safe_redirect( add_query_arg( 'contact', $statut, wp_get_referer() ) );
-    exit;
-}
+// Le traitement du formulaire de contact est géré dans le plugin
+// includes/contact.php — pas de doublon ici
