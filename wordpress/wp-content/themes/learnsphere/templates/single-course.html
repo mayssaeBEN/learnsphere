@@ -1,0 +1,75 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ls-single-course","layout":{"type":"default"}} -->
+<main class="wp-block-group ls-single-course">
+
+    <!-- Image hero -->
+    <!-- wp:post-featured-image {"className":"ls-course__cover","style":{"color":{}}} /-->
+
+    <!-- Contenu -->
+    <!-- wp:group {"className":"ls-course__inner","layout":{"type":"constrained","contentSize":"860px"},"style":{"spacing":{"padding":{"top":"40px","bottom":"60px","left":"24px","right":"24px"}}}} -->
+    <div class="wp-block-group ls-course__inner" style="padding-top:40px;padding-right:24px;padding-bottom:60px;padding-left:24px">
+
+        <!-- En-tête : badges + titre -->
+        <!-- wp:group {"className":"ls-course__header","style":{"spacing":{"margin":{"bottom":"2rem"},"padding":{"bottom":"1.5rem"}},"border":{"bottom":{"color":"#eeeeee","width":"1px"}}}} -->
+        <div class="wp-block-group ls-course__header" style="border-bottom-color:#eeeeee;border-bottom-width:1px;margin-bottom:2rem;padding-bottom:1.5rem">
+            <!-- wp:shortcode -->[ls_single_meta]<!-- /wp:shortcode -->
+            <!-- wp:post-title {"level":1,"className":"ls-course__title","style":{"typography":{"fontSize":"clamp(1.6rem,3.5vw,2.4rem)","fontWeight":"800"},"color":{"text":"#1a1a2e"}}} /-->
+        </div>
+        <!-- /wp:group -->
+
+        <!-- Contenu du cours -->
+        <!-- wp:post-content {"className":"ls-course__content entry-content","layout":{"type":"constrained"}} /-->
+
+        <!-- Retour aux cours -->
+        <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"2.5rem","bottom":"0"}},"border":{"top":{"color":"#eeeeee","width":"1px"}},"spacing":{"padding":{"top":"1.5rem"}}}} -->
+        <p style="margin-top:2.5rem;padding-top:1.5rem;border-top-color:#eeeeee;border-top-width:1px"><a href="/cours/" class="ls-btn ls-btn--outline">← Retour aux cours</a></p>
+        <!-- /wp:paragraph -->
+
+    </div>
+    <!-- /wp:group -->
+
+    <!-- Commentaires -->
+    <!-- wp:group {"className":"ls-course__comments","backgroundColor":"background","style":{"border":{"top":{"color":"#e0e0e0","width":"1px"}},"spacing":{"padding":{"top":"40px","bottom":"40px"}}}} -->
+    <div class="wp-block-group ls-course__comments" style="border-top-color:#e0e0e0;border-top-width:1px;padding-top:40px;padding-bottom:40px">
+        <!-- wp:group {"layout":{"type":"constrained","contentSize":"860px"},"style":{"spacing":{"padding":{"left":"24px","right":"24px"}}}} -->
+        <div class="wp-block-group" style="padding-left:24px;padding-right:24px">
+            <!-- wp:comments {"style":{"spacing":{"margin":{"top":"0px"}}}} -->
+            <div class="wp-block-comments">
+                <!-- wp:comments-title /-->
+                <!-- wp:comment-template -->
+                    <!-- wp:columns -->
+                    <div class="wp-block-columns">
+                        <!-- wp:column {"width":"40px"} -->
+                        <div class="wp-block-column" style="flex-basis:40px">
+                            <!-- wp:avatar {"size":40,"style":{"border":{"radius":"20px"}}} /-->
+                        </div>
+                        <!-- /wp:column -->
+                        <!-- wp:column -->
+                        <div class="wp-block-column">
+                            <!-- wp:comment-author-name /-->
+                            <!-- wp:comment-date /-->
+                            <!-- wp:comment-content /-->
+                            <!-- wp:comment-reply-link /-->
+                        </div>
+                        <!-- /wp:column -->
+                    </div>
+                    <!-- /wp:columns -->
+                <!-- /wp:comment-template -->
+                <!-- wp:comments-pagination -->
+                <!-- wp:comments-pagination-previous /-->
+                <!-- wp:comments-pagination-numbers /-->
+                <!-- wp:comments-pagination-next /-->
+                <!-- /wp:comments-pagination -->
+                <!-- wp:post-comments-form /-->
+            </div>
+            <!-- /wp:comments -->
+        </div>
+        <!-- /wp:group -->
+    </div>
+    <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

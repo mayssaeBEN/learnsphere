@@ -1,0 +1,35 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ls-single-course","layout":{"type":"default"}} -->
+<main class="wp-block-group ls-single-course">
+
+    <!-- Image hero -->
+    <!-- wp:post-featured-image {"className":"ls-course__cover"} /-->
+
+    <!-- Contenu -->
+    <!-- wp:group {"className":"ls-course__inner","layout":{"type":"constrained","contentSize":"860px"},"style":{"spacing":{"padding":{"top":"40px","bottom":"60px","left":"24px","right":"24px"}}}} -->
+    <div class="wp-block-group ls-course__inner" style="padding-top:40px;padding-right:24px;padding-bottom:60px;padding-left:24px">
+
+        <!-- En-tête : badges + titre -->
+        <!-- wp:group {"className":"ls-course__header","style":{"spacing":{"margin":{"bottom":"2rem"},"padding":{"bottom":"1.5rem"}},"border":{"bottom":{"color":"#eeeeee","width":"1px"}}}} -->
+        <div class="wp-block-group ls-course__header" style="border-bottom-color:#eeeeee;border-bottom-width:1px;margin-bottom:2rem;padding-bottom:1.5rem">
+            <!-- wp:shortcode -->[ls_single_meta]<!-- /wp:shortcode -->
+            <!-- wp:post-title {"level":1,"className":"ls-course__title","style":{"typography":{"fontSize":"clamp(1.6rem,3.5vw,2.4rem)","fontWeight":"800"},"color":{"text":"#1a1a2e"}}} /-->
+        </div>
+        <!-- /wp:group -->
+
+        <!-- Quiz interactif (auto-détecte l'ID du post courant) -->
+        <!-- wp:shortcode -->[ls_quiz_render]<!-- /wp:shortcode -->
+
+        <!-- Retour aux quiz -->
+        <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"2.5rem"}},"border":{"top":{"color":"#eeeeee","width":"1px"}},"spacing":{"padding":{"top":"1.5rem"}}}} -->
+        <p style="margin-top:2.5rem;padding-top:1.5rem;border-top-color:#eeeeee;border-top-width:1px"><a href="/quiz/" class="ls-btn ls-btn--outline">← Retour aux quiz</a></p>
+        <!-- /wp:paragraph -->
+
+    </div>
+    <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

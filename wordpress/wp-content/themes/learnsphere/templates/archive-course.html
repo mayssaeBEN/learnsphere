@@ -1,0 +1,69 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ls-archive-page","layout":{"type":"default"}} -->
+<main class="wp-block-group ls-archive-page">
+
+    <!-- Hero -->
+    <!-- wp:group {"className":"ls-archive__hero","layout":{"type":"constrained","contentSize":"860px"}} -->
+    <div class="wp-block-group ls-archive__hero">
+        <!-- wp:heading {"level":1,"textAlign":"center","className":"ls-archive__title","style":{"color":{"text":"#ffffff"}}} -->
+        <h1 class="wp-block-heading has-text-align-center ls-archive__title has-text-color" style="color:#ffffff">Tous les cours</h1>
+        <!-- /wp:heading -->
+        <!-- wp:paragraph {"align":"center","className":"ls-archive__desc","style":{"color":{"text":"rgba(255,255,255,0.85)"}}} -->
+        <p class="has-text-align-center has-text-color ls-archive__desc" style="color:rgba(255,255,255,0.85)">Explorez notre catalogue et développez vos compétences à votre rythme.</p>
+        <!-- /wp:paragraph -->
+    </div>
+    <!-- /wp:group -->
+
+    <!-- Contenu principal -->
+    <!-- wp:group {"className":"ls-archive__container","layout":{"type":"constrained","contentSize":"1200px"},"style":{"spacing":{"padding":{"top":"40px","bottom":"60px","left":"24px","right":"24px"}}}} -->
+    <div class="wp-block-group ls-archive__container" style="padding-top:40px;padding-right:24px;padding-bottom:60px;padding-left:24px">
+
+        <!-- Filtres -->
+        <!-- wp:shortcode -->[ls_course_filters]<!-- /wp:shortcode -->
+
+        <!-- Liste des cours (hérite de la requête principale + pre_get_posts) -->
+        <!-- wp:query {"query":{"postType":"course","perPage":9,"inherit":true},"className":"ls-cards-query","layout":{"type":"default"}} -->
+        <div class="wp-block-query ls-cards-query">
+
+            <!-- wp:post-template {"className":"ls-cards","layout":{"type":"grid","columnCount":3}} -->
+
+                <!-- wp:group {"className":"ls-card","layout":{"type":"flex","orientation":"vertical"},"style":{"border":{"radius":"8px"},"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"}}}} -->
+                <div class="wp-block-group ls-card" style="border-radius:8px">
+                    <!-- wp:post-featured-image {"isLink":true,"height":"180px","style":{"border":{"radius":{"topLeft":"8px","topRight":"8px"}}}} /-->
+                    <!-- wp:group {"className":"ls-card__body","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"padding":{"top":"1.2rem","bottom":"1.2rem","left":"1.2rem","right":"1.2rem"}}}} -->
+                    <div class="wp-block-group ls-card__body" style="padding:1.2rem">
+                        <!-- wp:shortcode -->[ls_post_badges]<!-- /wp:shortcode -->
+                        <!-- wp:post-title {"isLink":true,"level":2,"className":"ls-card__title","style":{"typography":{"fontSize":"1.05rem","fontWeight":"700"},"color":{"text":"#1a1a2e"}}} /-->
+                        <!-- wp:post-date {"className":"ls-card__date","style":{"typography":{"fontSize":"0.8rem"},"color":{"text":"#888888"}}} /-->
+                    </div>
+                    <!-- /wp:group -->
+                </div>
+                <!-- /wp:group -->
+
+            <!-- /wp:post-template -->
+
+            <!-- Pagination -->
+            <!-- wp:query-pagination {"className":"ls-pagination","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"3rem"}}}} -->
+            <!-- wp:query-pagination-previous {"label":"← Précédent"} /-->
+            <!-- wp:query-pagination-numbers /-->
+            <!-- wp:query-pagination-next {"label":"Suivant →"} /-->
+            <!-- /wp:query-pagination -->
+
+            <!-- Aucun résultat -->
+            <!-- wp:query-no-results -->
+            <!-- wp:paragraph {"align":"center","className":"ls-no-results","style":{"color":{"text":"#666666"},"spacing":{"padding":{"top":"3rem","bottom":"3rem"}}}} -->
+            <p class="has-text-align-center has-text-color ls-no-results" style="color:#666666;padding-top:3rem;padding-bottom:3rem">Aucun cours trouvé pour ces critères.</p>
+            <!-- /wp:paragraph -->
+            <!-- /wp:query-no-results -->
+
+        </div>
+        <!-- /wp:query -->
+
+    </div>
+    <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

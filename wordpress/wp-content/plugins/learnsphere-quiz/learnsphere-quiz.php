@@ -20,6 +20,7 @@ define( 'LEARNSPHERE_TABLE_NEWSLETTER', 'learnsphere_newsletter' );
 
 // ─── Sous-fichiers ────────────────────────────────────────────────────────
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/cpt.php';
+require_once LEARNSPHERE_PLUGIN_DIR . 'includes/fse-shortcodes.php';
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/acf.php';            // champs simples Meta Box (image, difficulté, catégorie)
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/quiz-metabox.php';   // metabox native questions/réponses (sans Meta Box Group)
 require_once LEARNSPHERE_PLUGIN_DIR . 'includes/shortcodes.php';     // [quiz], [newsletter_form], [contact_form]
