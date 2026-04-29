@@ -8,6 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_stylesheet_directory() . '/includes/seo.php';
 require_once get_stylesheet_directory() . '/includes/performance.php';
 
+// Force le chargement du CSS des blocs navigation + social-links sur toutes les pages
+add_action( 'wp_enqueue_scripts', 'learnsphere_force_block_styles', 1 );
+function learnsphere_force_block_styles() {
+    wp_enqueue_style( 'wp-block-social-links' );
+    wp_enqueue_style( 'wp-block-navigation' );
+    wp_enqueue_style( 'wp-block-site-logo' );
+}
+
 // ── pre_get_posts : filtres archive cours + quiz ──────────────────────────
 add_action( 'pre_get_posts', 'learnsphere_filter_archives' );
 

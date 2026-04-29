@@ -145,6 +145,32 @@ img           { max-width: 100%; height: auto; }
     .ls-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { display: flex !important; flex-direction: column; }
 }
 
+/* ── Icônes sociales — fallback garanti sur toutes les pages ───── */
+/* Cache le texte du label, ne montre que l'icône SVG */
+.wp-block-social-links .wp-block-social-link-label {
+    clip: rect(1px,1px,1px,1px) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    width: 1px !important;
+    word-wrap: normal !important;
+}
+
+/* Taille et couleur des icônes */
+.wp-block-social-links.is-style-logos-only .wp-block-social-link a {
+    padding: 0 !important;
+    background: none !important;
+}
+.wp-block-social-links.is-style-logos-only .wp-social-link svg {
+    width: 24px !important;
+    height: 24px !important;
+    fill: var(--ls-primary) !important;
+}
+.wp-block-social-links.is-style-logos-only .wp-social-link:hover svg {
+    fill: var(--ls-primary-dk) !important;
+    opacity: 0.8;
+}
+
 /* ── Hero ─────────────────────────────────────────────────────── */
 .ls-hero {
     background: linear-gradient(135deg, var(--ls-dark) 0%, var(--ls-primary) 100%);
