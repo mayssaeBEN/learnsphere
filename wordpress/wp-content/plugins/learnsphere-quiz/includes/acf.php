@@ -9,6 +9,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_filter( 'rwmb_meta_boxes', 'learnsphere_register_meta_boxes' );
 
+// Auto-sync image Meta Box → image mise en avant WordPress
+add_action( 'updated_post_meta', 'learnsphere_sync_image_to_thumbnail', 10, 4 );
+add_action( 'added_post_meta',   'learnsphere_sync_image_to_thumbnail', 10, 4 );
+
+function learnsphere_sync_image_to_thumbnail( $meta_id, $post_id, $meta_key, $meta_value ) {
+    if ( ! in_array( $meta_key, [ 'course_image', 'quiz_image' ], true ) ) {
+        return;
+    }
+    // Meta Box image_advanced stocke un tableau d'IDs
+    $ids = maybe_unserialize( $meta_value );
+    if ( is_array( $ids ) ) {
+        $img_id = reset( $ids );
+    } else {
+        $img_id = (int) $ids;
+    }
+    if ( $img_id ) {
+        set_post_thumbnail( $post_id, $img_id );
+    }
+}
+
 function learnsphere_register_meta_boxes( $meta_boxes ) {
     if ( ! function_exists( 'rwmb_meta' ) ) {
         return $meta_boxes;
