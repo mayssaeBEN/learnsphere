@@ -33,20 +33,99 @@ a:hover {
     color: var(--ls-primary-dk);
 }
 
+/* ── Layout flex WP Blocks (chargé manuellement pour garantir le rendu sur toutes les pages) */
+.is-layout-flex {
+    display: flex !important;
+    flex-wrap: wrap;
+}
+.is-layout-flex.is-nowrap {
+    flex-wrap: nowrap !important;
+}
+.is-content-justification-space-between {
+    justify-content: space-between !important;
+}
+.is-content-justification-right {
+    justify-content: flex-end !important;
+}
+.is-content-justification-center {
+    justify-content: center !important;
+}
+.is-vertical {
+    flex-direction: column !important;
+}
+[class*="is-layout-flex"] {
+    align-items: center;
+}
+
 /* ── Header ───────────────────────────────────────────────────── */
 .ls-header {
     background: #ffffff;
     border-bottom: 2px solid var(--ls-primary);
 }
 
-.ls-header .wp-block-navigation a {
-    font-weight: 500;
-    text-decoration: none;
+/* Force le layout du header sur toutes les pages */
+.ls-header > .wp-block-group {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+}
+
+/* Groupe droite : nav + icônes */
+.ls-header > .wp-block-group > .wp-block-group {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 2.5rem !important;
+}
+
+/* Navigation */
+.ls-header .wp-block-navigation,
+.ls-header .wp-block-navigation__container {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 2rem !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.ls-header .wp-block-navigation-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.ls-header .wp-block-navigation a,
+.ls-header .wp-block-navigation-item__content {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    color: #222 !important;
     transition: color 0.2s;
 }
 
-.ls-header .wp-block-navigation a:hover {
-    color: var(--ls-primary);
+.ls-header .wp-block-navigation a:hover,
+.ls-header .wp-block-navigation-item__content:hover {
+    color: var(--ls-primary) !important;
+}
+
+/* Icônes sociales */
+.ls-header .wp-block-social-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.ls-header .wp-block-social-links .wp-block-social-link a {
+    display: flex !important;
+    align-items: center !important;
 }
 
 /* ── Hero ─────────────────────────────────────────────────────── */
