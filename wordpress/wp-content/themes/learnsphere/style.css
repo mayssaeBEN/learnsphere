@@ -9,7 +9,7 @@ License:     GNU General Public License v2 or later
 Text Domain: learnsphere
 */
 
-/* ── Couleurs & variables ──────────────────────────────────────── */
+/* ── Variables LearnSphere ─────────────────────────────────────── */
 :root {
     --ls-primary:    #0073aa;
     --ls-primary-dk: #005a87;
@@ -18,72 +18,85 @@ Text Domain: learnsphere
     --ls-light:      #f5f7fa;
     --ls-text:       #333333;
     --ls-radius:     8px;
+
+    /* Variables du thème parent redéfinies ici pour garantir
+       leur présence sur toutes les pages (FSE ou non) */
+    --wp--preset--color--primary:      #0073aa;
+    --wp--preset--color--heading:      #1a1a2e;
+    --wp--preset--color--background-1: #ffffff;
+    --wp--preset--color--accent:       #f0a500;
+    --wp--preset--spacing--30:         1rem;
+    --wp--preset--spacing--40:         2rem;
+    --wp--preset--spacing--50:         3rem;
+    --wp--preset--spacing--60:         4rem;
+    --wp--style--global--content-size: 1200px;
 }
 
-/* ── Utilitaires globaux ───────────────────────────────────────── */
+/* ── Reset global cohérent ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
     color: var(--ls-text);
+    font-family: inherit;
+    margin: 0;
 }
 
-a {
-    color: var(--ls-primary);
-}
+a             { color: var(--ls-primary); }
+a:hover       { color: var(--ls-primary-dk); }
+img           { max-width: 100%; height: auto; }
 
-a:hover {
-    color: var(--ls-primary-dk);
-}
+/* ── Layout WP Blocks — forcé sur toutes les pages ────────────── */
+/* Ces classes sont normalement injectées par le FSE mais peuvent
+   manquer sur les pages d'archives. On les redéfinit ici. */
+.is-layout-flex                          { display: flex !important; flex-wrap: wrap; align-items: center; }
+.is-layout-flex.is-nowrap                { flex-wrap: nowrap !important; }
+.is-layout-flow                          { display: block; }
+.is-content-justification-space-between { justify-content: space-between !important; }
+.is-content-justification-right         { justify-content: flex-end !important; }
+.is-content-justification-center        { justify-content: center !important; }
+.is-content-justification-left          { justify-content: flex-start !important; }
+.is-vertical                            { flex-direction: column !important; }
+.is-layout-constrained > *              { max-width: var(--wp--style--global--content-size); margin-left: auto; margin-right: auto; }
 
-/* ── Layout flex WP Blocks (chargé manuellement pour garantir le rendu sur toutes les pages) */
-.is-layout-flex {
-    display: flex !important;
-    flex-wrap: wrap;
-}
-.is-layout-flex.is-nowrap {
-    flex-wrap: nowrap !important;
-}
-.is-content-justification-space-between {
-    justify-content: space-between !important;
-}
-.is-content-justification-right {
-    justify-content: flex-end !important;
-}
-.is-content-justification-center {
-    justify-content: center !important;
-}
-.is-vertical {
-    flex-direction: column !important;
-}
-[class*="is-layout-flex"] {
-    align-items: center;
-}
+/* Conteneur max-width cohérent */
+.wp-block-group.alignfull,
+.wp-site-blocks > * { width: 100%; }
 
-/* ── Header ───────────────────────────────────────────────────── */
+/* ── Header — identique sur toutes les pages ───────────────────── */
 .ls-header {
     background: #ffffff;
     border-bottom: 2px solid var(--ls-primary);
+    width: 100%;
 }
 
-/* Force le layout du header sur toutes les pages */
+/* Conteneur interne centré */
 .ls-header > .wp-block-group {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     flex-wrap: nowrap !important;
-    padding-top: 18px !important;
-    padding-bottom: 18px !important;
+    gap: 1rem;
 }
 
-/* Groupe droite : nav + icônes */
-.ls-header > .wp-block-group > .wp-block-group {
+/* Groupe droite : nav + icônes sociales */
+.ls-header > .wp-block-group > .wp-block-group:last-child {
     display: flex !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
-    gap: 2.5rem !important;
+    gap: 2rem !important;
 }
 
+/* Logo */
+.ls-header .wp-block-site-logo { flex-shrink: 0; }
+.ls-header .wp-block-site-logo img { height: 40px; width: auto; display: block; }
+
 /* Navigation */
-.ls-header .wp-block-navigation,
-.ls-header .wp-block-navigation__container {
+.ls-header .wp-block-navigation { display: flex !important; align-items: center !important; }
+.ls-header .wp-block-navigation__container,
+.ls-header .wp-block-navigation > ul {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
@@ -92,28 +105,21 @@ a:hover {
     padding: 0 !important;
     margin: 0 !important;
 }
-
-.ls-header .wp-block-navigation-item {
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.ls-header .wp-block-navigation a,
-.ls-header .wp-block-navigation-item__content {
+.ls-header .wp-block-navigation-item { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.ls-header .wp-block-navigation-item__content,
+.ls-header .wp-block-navigation a {
     font-size: 15px !important;
     font-weight: 500 !important;
     text-decoration: none !important;
-    color: #222 !important;
+    color: #222222 !important;
+    white-space: nowrap;
     transition: color 0.2s;
+    padding: 4px 0 !important;
 }
+.ls-header .wp-block-navigation-item__content:hover,
+.ls-header .wp-block-navigation a:hover { color: var(--ls-primary) !important; }
 
-.ls-header .wp-block-navigation a:hover,
-.ls-header .wp-block-navigation-item__content:hover {
-    color: var(--ls-primary) !important;
-}
-
-/* Icônes sociales */
+/* Icônes sociales Facebook / Instagram */
 .ls-header .wp-block-social-links {
     display: flex !important;
     align-items: center !important;
@@ -122,10 +128,21 @@ a:hover {
     padding: 0 !important;
     margin: 0 !important;
 }
-
-.ls-header .wp-block-social-links .wp-block-social-link a {
+.ls-header .wp-block-social-link { margin: 0 !important; }
+.ls-header .wp-block-social-link a {
     display: flex !important;
     align-items: center !important;
+    justify-content: center !important;
+    width: 28px;
+    height: 28px;
+}
+
+/* Hamburger mobile : masqué sur desktop */
+.ls-header .wp-block-navigation__responsive-container-open { display: none !important; }
+@media (max-width: 768px) {
+    .ls-header .wp-block-navigation__container { display: none !important; }
+    .ls-header .wp-block-navigation__responsive-container-open { display: flex !important; }
+    .ls-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { display: flex !important; flex-direction: column; }
 }
 
 /* ── Hero ─────────────────────────────────────────────────────── */
