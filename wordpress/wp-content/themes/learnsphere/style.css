@@ -11,8 +11,8 @@ Text Domain: learnsphere
 
 /* ── Variables LearnSphere ─────────────────────────────────────── */
 :root {
-    --ls-primary:    #0073aa;
-    --ls-primary-dk: #005a87;
+    --ls-primary:    #33af7f;
+    --ls-primary-dk: #2a9068;
     --ls-accent:     #f0a500;
     --ls-dark:       #1a1a2e;
     --ls-light:      #f5f7fa;
@@ -21,7 +21,7 @@ Text Domain: learnsphere
 
     /* Variables du thème parent redéfinies ici pour garantir
        leur présence sur toutes les pages (FSE ou non) */
-    --wp--preset--color--primary:      #0073aa;
+    --wp--preset--color--primary:      #33af7f;
     --wp--preset--color--heading:      #1a1a2e;
     --wp--preset--color--background-1: #ffffff;
     --wp--preset--color--accent:       #f0a500;
@@ -173,7 +173,7 @@ img           { max-width: 100%; height: auto; }
 
 /* ── Hero ─────────────────────────────────────────────────────── */
 .ls-hero {
-    background: linear-gradient(135deg, var(--ls-dark) 0%, var(--ls-primary) 100%);
+    background: linear-gradient(135deg, #1a1a2e 0%, #33af7f 100%);
     color: #ffffff;
     padding: 100px 24px;
     text-align: center;
@@ -338,8 +338,10 @@ img           { max-width: 100%; height: auto; }
 
 /* ── Footer ───────────────────────────────────────────────────── */
 .ls-footer {
-    background: var(--ls-dark);
-    color: #cccccc;
+    background: linear-gradient(135deg, #1a3d2b 0%, #236b50 100%);
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
     padding: 60px 24px 30px;
 }
 
@@ -374,21 +376,66 @@ img           { max-width: 100%; height: auto; }
     max-width: 1200px;
     margin: 2rem auto 0;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255,255,255,0.4);
     text-align: center;
     font-size: 0.875rem;
-    color: #999;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
 }
 
 /* Override newsletter form dans le footer */
-.ls-footer .ls-newsletter-form input[type="email"] {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.2);
+.ls-footer .ls-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 420px;
+    margin-top: 1rem;
+}
+
+.ls-footer .ls-newsletter-form label {
     color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.ls-footer .ls-newsletter-form input[type="email"] {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.ls-footer .ls-newsletter-form input[type="email"]:focus {
+    background: rgba(255,255,255,0.25);
+    border-color: #ffffff;
 }
 
 .ls-footer .ls-newsletter-form input[type="email"]::placeholder {
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.6);
+}
+
+.ls-footer .ls-newsletter-form button[type="submit"] {
+    background: #ffffff;
+    color: #1a3d2b;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+}
+
+.ls-footer .ls-newsletter-form button[type="submit"]:hover {
+    background: #e8f8f0;
+    transform: translateY(-1px);
 }
 
 /* ── Responsive ───────────────────────────────────────────────── */
